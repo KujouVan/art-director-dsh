@@ -31,13 +31,22 @@ if (-not $py) {
 $pyVer = (& python --version 2>&1) -join ' '
 Write-Host "[OK] Python: $pyVer" -ForegroundColor Green
 
-$node = Get-Command node -ErrorAction SilentlyContinue
-if ($node) {
-    $nodeVer = (& node --version 2>&1) -join ' '
-    Write-Host "[OK] Node.js: $nodeVer（HTML 离线演示与 Edge 验收可用）" -ForegroundColor Green
-} else {
-    Write-Warning '未检测到 Node.js（建议安装 Node.js 22+，否则 Deck-Art-Director 的 HTML 验收不可用）。'
+$node = Get-Command node -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $node) {
+    throw '未检测到 Node.js。请安装 Node.js 22+，加入 PATH 后重新运行安装脚本。'
 }
+$nodeVer = (& $node.Source --version) -join ' '
+if ($LASTEXITCODE -ne 0 -or $nodeVer -notmatch '^v(\d+)\.') {
+    throw "无法识别 Node.js 版本（$nodeVer）。请检查 PATH 后重试。"
+}
+if ([int]($Matches[1]) -lt 22) {
+    throw "当前 Node.js 为 $nodeVer；请升级到 Node.js 22+ 后重新运行安装脚本。"
+}
+& $node.Source --eval 'process.exit(typeof WebSocket === typeof Function ? 0 : 1)'
+if ($LASTEXITCODE -ne 0) {
+    throw '当前 Node.js 未启用全局 WebSocket，无法运行 Edge 验收。请检查 Node.js 安装及 NODE_OPTIONS 后重试。'
+}
+Write-Host "[OK] Node.js: $nodeVer（版本及 WebSocket 检查通过）" -ForegroundColor Green
 
 $ffmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue
 if ($ffmpeg) {
