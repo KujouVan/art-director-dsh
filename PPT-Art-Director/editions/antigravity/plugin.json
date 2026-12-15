@@ -1,0 +1,12 @@
+{
+  "name": "ppt-art-director",
+  "displayName": "PPT Art Director",
+  "description": "面向已有 PPTX、多源文档初稿与统一双格式（PPTX/HTML）工作台的 Antigravity 平面美术重设计插件：调用内置 Nano Banana 生图、本地字体原句试排与东亚字槽修复、内置 PPT Master 组稿及原生动画门禁，并完成宿主机 PowerPoint 实渲染与逐页视觉复核。",
+  "version": "0.4.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "帮我用 PPT Art Director 查看可用风格并重设计这份 PPTX",
+    "帮我用 Nano Banana 为这份 PPTX 生成 3 张不同构图的封面候选",
+    "打开 PPT Art Director 本地工作台对比原稿与重设计效果"
+  ]
+}

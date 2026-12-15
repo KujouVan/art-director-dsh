@@ -1,0 +1,20 @@
+# Python & Runtime Caches
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.ruff_cache/
+*.log
+*.err
+.server.pid
+
+# User projects, local media libraries & temporary review artifacts
+PPT-Art-Director/projects/
+PPT-Art-Director/studio-projects/
+PPT-Art-Director/library/
+PPT-Art-Director/.trash/
+PPT-Art-Director/test-artifacts/
+PPT-Art-Director/styles/*/references/
+Deck-Art-Director/.tmp/
+Deck-Art-Director/.history/
+Deck-Art-Director/decks/*/verify/

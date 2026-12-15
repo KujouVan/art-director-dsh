@@ -1,0 +1,152 @@
+#editor.editing-slide .dialog-heading {
+  min-height: 72px;
+  padding: 14px 24px;
+}
+#editor.editing-slide .dialog-heading h2 {
+  font-size: clamp(20px, 2.2vw, 32px);
+}
+#editor.editing-slide #editor-body {
+  padding: 16px;
+}
+.slide-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(234px, 20vw, 292px);
+  gap: 16px;
+  align-items: start;
+}
+.slide-canvas {
+  background: #191b20;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: clamp(6px, 1.2vw, 18px);
+}
+.slide-artboard {
+  position: relative;
+  line-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+#editor .slide-artboard img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 68vh;
+}
+#editor .slide-hit {
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  min-height: 0;
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+#editor .slide-hit.text-hit {
+  z-index: 1;
+}
+#editor .slide-hit:hover,
+#editor .slide-hit:focus-visible {
+  outline: 1px dashed white;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px #2626dd;
+}
+#editor .slide-hit[aria-pressed="true"] {
+  outline: 1px solid white;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px #3838ff, 0 0 0 1px #17182960;
+}
+#editor .slide-hit:active {
+  cursor: grabbing;
+  background: #6767ff33;
+}
+.slide-inspector {
+  display: grid;
+  min-width: 0;
+  padding: 16px;
+  background: #f7f7f1f5;
+  border-top: 3px solid var(--blue);
+  gap: 14px;
+}
+.slide-inspector fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.slide-inspector label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+#editor .slide-inspector :is(textarea, select, input) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #b7babb;
+  background: white;
+  padding: 8px;
+  font: 14px/1.5 "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+#editor .slide-inspector textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+.slide-coordinates,
+.slide-edit-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.slide-inspector button {
+  padding: 8px 12px;
+  margin: 0;
+}
+.slide-edit-actions {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.slide-inspector button:disabled {
+  cursor: default;
+}
+.slide-edit-hint,
+.slide-edit-status {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.slide-edit-status { min-height: 1.6em; }
+.slide-edit-status.error { color: #972834; }
+@media (max-width: 760px) {
+  #editor.editing-slide { max-height: 96dvh; }
+  #editor.editing-slide .dialog-heading { min-height: 52px; padding: 8px 12px; }
+  #editor.editing-slide .close { width: 34px; height: 34px; font-size: 24px; }
+  #editor.editing-slide #editor-body { padding: 8px; }
+  .slide-editor { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .slide-inspector { gap: 6px; padding: 10px 12px 0; }
+  .slide-inspector fieldset { gap: 6px; }
+  .slide-inspector label { gap: 3px; }
+  #editor .slide-inspector :is(textarea, select, input) { padding: 6px 8px; }
+  #editor .slide-inspector textarea { height: 76px; min-height: 58px; }
+  #editor .slide-artboard img { max-height: 36dvh; }
+  .slide-canvas { position: sticky; top: -8px; z-index: 2; }
+  .slide-edit-actions {
+    position: sticky;
+    bottom: -8px;
+    padding: 8px 0;
+    background: #f7f7f1;
+  }
+}

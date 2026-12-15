@@ -1,0 +1,6 @@
+interface:
+  display_name: "Deck Art Director"
+  short_description: "从图像、视频或 HTML 学习风格，制作离线点击演示，按 E/M 编辑，抽帧检查动效和转场。"
+  default_prompt: "用 $deck-art-director 根据内容和参考作品设计离线 HTML 点击演示，可用 E 编辑、M 调整动效，运行 Edge 验收并复查重点段落。"
+policy:
+  allow_implicit_invocation: true

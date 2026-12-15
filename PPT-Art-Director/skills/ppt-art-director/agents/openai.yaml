@@ -1,0 +1,6 @@
+interface:
+  display_name: "PPT Art Director"
+  short_description: "为已有 PPT 做美术重设计，以封面锚点与三背景统一风格，保留原生编辑能力。"
+  default_prompt: "用 $ppt-art-director 对这套 PPT 做高质量美术重设计，封面选定后直接完成其余页面并导出新版本。"
+policy:
+  allow_implicit_invocation: true

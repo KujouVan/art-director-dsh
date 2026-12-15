@@ -1,0 +1,19 @@
+{
+  "name": "闭馆前的九十分钟",
+  "slug": "quiet-hours",
+  "engine": "anchor",
+  "deck_dir": "decks/quiet-hours",
+  "index_html": "decks/quiet-hours/index.html",
+  "bundled_fonts": [
+    {
+      "query": "Noto Sans SC",
+      "status": "bundled",
+      "family": "Noto Sans SC",
+      "weight": "100 900",
+      "variable": true,
+      "file": "assets/fonts/Noto-Sans-SC.ttf",
+      "cjk_glyphs": 20976
+    }
+  ],
+  "extracted_pptx": null
+}

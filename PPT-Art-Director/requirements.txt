@@ -1,0 +1,6 @@
+Pillow>=10
+PyYAML>=6
+python-pptx>=1
+fonttools>=4.50
+jsonschema>=4
+PyMuPDF>=1.23  # Text extraction for PDF drafts

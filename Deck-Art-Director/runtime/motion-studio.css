@@ -1,0 +1,731 @@
+/* 独立于演示主题的动效检查器；演示画布按可用空间等比缩放。 */
+#dadStudio {
+  --side: clamp(296px, 24vw, 356px);
+  --bar: 126px;
+  --top: 54px;
+  --ground: #1c212c;
+  --edge: #343d4d;
+  --dim: #abb8cb;
+  --text: #ebf0f8;
+  --hot: #ffc071;
+  --track: #70bfcd;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  pointer-events: none;
+  color-scheme: dark;
+  color: var(--text);
+  text-align: left;
+  font:
+    14px/1.45 "Segoe UI",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+#dadStudio *,
+#dadStudio *::before,
+#dadStudio *::after {
+  box-sizing: border-box;
+}
+#dadStudio[hidden],
+#dadStudio [hidden] {
+  display: none !important;
+}
+#dadStudio > * {
+  position: absolute;
+  pointer-events: auto;
+}
+#dadStudio > :not(#dmPick) {
+  background: var(--ground);
+}
+#dadStudio :is(button, input, textarea, select) {
+  margin: 0;
+  min-width: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: #282f3f;
+  border: 1px solid #3c475a;
+  border-radius: 6px;
+  padding: 6px 9px;
+  line-height: 1.4;
+  text-align: left;
+  letter-spacing: 0;
+  user-select: auto;
+  box-shadow: none;
+}
+#dadStudio button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+#dadStudio :is(button, select):hover:not(:disabled) {
+  border-color: #8392ab;
+  background: #323d50;
+}
+#dadStudio button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+#dadStudio :focus-visible {
+  outline: 2px solid var(--track);
+  outline-offset: 2px;
+}
+#dadStudio textarea {
+  cursor: text;
+  width: 100%;
+  resize: vertical;
+  display: block;
+  padding: 9px;
+  background: #141924;
+}
+#dadStudio textarea::placeholder {
+  color: #8490a5;
+}
+#dadStudio select {
+  text-overflow: ellipsis;
+}
+#dadStudio input[type="range"] {
+  appearance: auto;
+  margin: 0;
+  accent-color: var(--track);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#dadStudio .dm-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top);
+  border-bottom: 1px solid var(--edge);
+  display: flex;
+  align-items: center;
+  padding: 0 14px 0 19px;
+  gap: 12px;
+}
+#dadStudio .dm-top strong {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+  font-size: 16px;
+}
+#dadStudio .dm-top strong svg {
+  width: 25px;
+  height: 25px;
+  color: var(--hot);
+}
+#dadStudio #dmPage {
+  max-width: 36vw;
+}
+#dadStudio #dmStep {
+  min-width: 90px;
+}
+#dadStudio #dmSave {
+  margin-left: auto;
+  color: #ffc989;
+  background: #3d332d;
+  border-color: #765c3d;
+}
+#dadStudio #dmClose,
+#dadStudio .dm-transport button {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-color: transparent;
+  background: transparent;
+}
+#dadStudio #dmClose:hover,
+#dadStudio .dm-transport button:hover {
+  background: #374254;
+}
+#dadStudio #dmPick {
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+#dadStudio :is(#dmFocus, #dmBox) {
+  position: absolute;
+  pointer-events: none;
+}
+#dadStudio #dmFocus {
+  outline: 1px dashed #9fdae6aa;
+  outline-offset: -1px;
+}
+#dadStudio #dmBox {
+  outline: 2px solid var(--hot);
+  outline-offset: -2px;
+  background: #ffb86a14;
+  box-shadow: 0 0 0 5000px #0f132238;
+}
+#dadStudio .dm-side {
+  right: 0;
+  top: var(--top);
+  bottom: 0;
+  width: var(--side);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--edge);
+}
+#dadStudio .dm-section {
+  padding: 17px 18px;
+}
+#dadStudio .dm-section + .dm-section {
+  border-top: 1px solid var(--edge);
+}
+#dadStudio .dm-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+#dadStudio .dm-line b {
+  font-weight: 600;
+  font-size: 15px;
+}
+#dadStudio .dm-line button {
+  font-size: 13px;
+}
+#dadStudio :is(#dmUndo, #dmClearBox) {
+  padding: 3px 7px;
+  border: 0;
+  background: none;
+  color: var(--track);
+}
+#dadStudio #dmTarget {
+  margin: 12px 0 14px;
+  width: 100%;
+}
+#dadStudio #dmParams label {
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--dim);
+}
+#dadStudio #dmParams select {
+  color: var(--text);
+}
+#dadStudio #dmSliders > div {
+  display: grid;
+  grid-template-columns: 36px minmax(48px, 1fr) 64px 16px;
+  gap: 7px;
+  align-items: center;
+  color: var(--dim);
+  margin: 10px 0;
+  font-size: 12px;
+}
+#dadStudio #dmSliders span {
+  font-size: 14px;
+}
+#dadStudio #dmSliders input[type="number"] {
+  padding: 5px 4px;
+  font:
+    14px/1.35 Consolas,
+    monospace;
+  text-align: right;
+  color: var(--text);
+  background: #141924;
+  cursor: text;
+}
+#dadStudio .dm-side p {
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#dadStudio #dmHint {
+  margin-bottom: 0;
+}
+#dadStudio #dmMeta {
+  font-variant-numeric: tabular-nums;
+}
+#dadStudio #dmStatus {
+  color: var(--hot);
+}
+#dadStudio .dm-actions {
+  margin-top: 10px;
+}
+#dadStudio .dm-actions button {
+  flex: 1;
+  padding: 7px 3px;
+}
+#dadStudio #dmList {
+  max-height: 164px;
+  overflow: auto;
+  margin-top: 10px;
+}
+#dadStudio #dmList button {
+  border: 0;
+  background: none;
+  padding: 5px;
+  font-size: 12px;
+  color: var(--dim);
+}
+#dadStudio #dmList button:first-child {
+  flex: 1;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  color: var(--track);
+}
+#dadStudio #dmList button:hover {
+  background: #2d3748;
+}
+#dadStudio #dmChanges {
+  margin-top: 12px;
+}
+#dadStudio .dm-bar {
+  bottom: 0;
+  left: 0;
+  right: var(--side);
+  height: var(--bar);
+  border-top: 1px solid var(--edge);
+  display: grid;
+  grid-template-rows: 36px 1fr;
+  padding: 10px 22px 14px;
+  gap: 9px;
+}
+#dadStudio .dm-transport {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--dim);
+}
+#dadStudio .dm-transport #dmPlay,
+#dadStudio #dmAdd,
+#dadStudio #dmApply {
+  color: #241d19;
+  background: var(--hot);
+  border-color: var(--hot);
+  font-weight: 600;
+}
+#dadStudio .dm-transport #dmPlay {
+  border-radius: 50%;
+}
+#dadStudio .dm-transport #dmPlay:hover,
+#dadStudio #dmAdd:hover,
+#dadStudio #dmApply:hover {
+  background: #ffcf95;
+}
+#dadStudio #dmTime {
+  color: var(--text);
+  margin: 0 4px 0 10px;
+  font:
+    600 16px Consolas,
+    monospace;
+  white-space: nowrap;
+}
+#dadStudio #dmLength {
+  font-size: 13px;
+}
+#dadStudio .dm-fps {
+  margin-left: auto;
+  font-size: 12px;
+}
+#dadStudio #dmTrack {
+  position: relative;
+  background: linear-gradient(#141924, #141924) bottom/100% 26px no-repeat;
+  margin: 0 5px;
+  user-select: none;
+}
+#dadStudio #dmTicks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dim);
+  font:
+    12px Consolas,
+    monospace;
+}
+#dadStudio #dmTicks::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  width: 100%;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #54627b 0 1px, transparent 1px 2%);
+}
+#dadStudio #dmClip {
+  position: absolute;
+  bottom: 3px;
+  height: 20px;
+  border-radius: 3px;
+  background: #426779;
+  border-left: 3px solid var(--track);
+}
+#dadStudio #dmCursor {
+  position: absolute;
+  top: 15px;
+  bottom: 0;
+  width: 2px;
+  background: var(--hot);
+}
+#dadStudio #dmCursor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--hot);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%);
+}
+#dadStudio #dmMarks i {
+  position: absolute;
+  bottom: 9px;
+  background: #ffe2aa;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+}
+#dadStudio #dmSeek {
+  position: absolute;
+  inset: 0 -7px;
+  width: calc(100% + 14px);
+  height: 100%;
+  cursor: ew-resize;
+  opacity: 0;
+}
+#dadStudio #dmTrack:focus-within {
+  outline: 1px solid var(--track);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  #dadStudio {
+    --top: 48px;
+    --bar: 108px;
+    --side: 0px;
+    font-size: 13px;
+  }
+  #dadStudio .dm-top {
+    padding: 0 6px;
+    gap: 5px;
+  }
+  #dadStudio .dm-top strong {
+    display: none;
+  }
+  #dadStudio #dmPage {
+    flex: 1;
+    max-width: none;
+  }
+  #dadStudio #dmStep {
+    min-width: 76px;
+  }
+  #dadStudio .dm-side {
+    top: auto;
+    width: 100%;
+    height: 37dvh;
+    border-top: 1px solid var(--edge);
+  }
+  #dadStudio .dm-bar {
+    bottom: 37dvh;
+    padding: 6px 12px;
+    gap: 4px;
+  }
+  #dadStudio .dm-fps {
+    display: none;
+  }
+  #dadStudio .dm-transport {
+    gap: 0;
+  }
+  #dadStudio #dmLength {
+    font-size: 11px;
+  }
+  #dadStudio #dmTime {
+    font-size: 13px;
+    margin-left: 5px;
+  }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  #dadStudio {
+    --top: 44px;
+    --bar: 100px;
+  }
+  #dadStudio .dm-bar {
+    padding: 4px 12px;
+    gap: 4px;
+  }
+}
+@media print {
+  #dadStudio {
+    display: none !important;
+  }
+}
+
+#dadStudio:focus {
+  outline: none;
+}
+#dadStudio .dm-section input[type="range"] {
+  width: 100%;
+}
+
+#dadStudio #dmPick::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--dm-impact, transparent), transparent 75%);
+  opacity: var(--dm-amount, 0);
+  mix-blend-mode: screen;
+}
+
+/* Text presets. The preview shares the editor palette but has its own stage and transport. */
+#dadStudio #dmBrowse {
+  display: flex;
+  width: 100%;
+  margin: 0 0 12px;
+  gap: 7px;
+  justify-content: flex-start;
+  background: #243541;
+  color: #abe2ed;
+  border-color: #435f71;
+  padding: 8px 10px;
+}
+#dadStudio #dmBrowse:hover {
+  background: #2c4452;
+}
+#dadStudio #dmBrowse span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #b3bfcc;
+}
+#dadStudio #dmGallery {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(760px, 96vw);
+  max-width: none;
+  max-height: 95dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  border: 1px solid #495362;
+  border-radius: 14px;
+  box-shadow: 0 18px 64px #0007;
+}
+#dadStudio #dmGallery:not([open]) {
+  display: none;
+}
+#dadStudio #dmGallery::backdrop {
+  background: rgba(6, 9, 15, 0.76);
+  backdrop-filter: blur(3px);
+}
+#dadStudio #dmGallery header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: static;
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 14px 10px 22px;
+  font-size: 16px;
+  background: none;
+  width: auto;
+  height: auto;
+}
+#dadStudio #dmGallery :is(#dmDismiss, #dmPreviewToggle) {
+  display: flex;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--text);
+}
+#dadStudio #dmGallery :is(#dmDismiss, #dmPreviewToggle):hover {
+  background: #384253;
+}
+#dadStudio .dm-gallery-body {
+  display: grid;
+  grid-template-columns: 166px minmax(0, 1fr);
+}
+#dadStudio #dmChoices {
+  padding: 15px 12px 20px;
+  border-right: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#dadStudio #dmChoices span {
+  padding: 2px 10px 5px;
+  font-size: 12px;
+  color: var(--dim);
+}
+#dadStudio #dmChoices span:not(:first-child) {
+  margin-top: 12px;
+}
+#dadStudio #dmChoices button {
+  position: relative;
+  justify-content: flex-start;
+  border: 0;
+  background: none;
+  padding: 7px 11px;
+  font-size: 14px;
+  color: #d9deeb;
+}
+#dadStudio #dmChoices button:hover {
+  background: #2a3242;
+}
+#dadStudio #dmChoices [aria-pressed="true"] {
+  color: #a3e3ed;
+  font-weight: 600;
+  background: #283f4c;
+}
+#dadStudio #dmChoices [aria-pressed="true"]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--track);
+  position: absolute;
+  right: 12px;
+}
+#dadStudio .dm-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+}
+#dadStudio #dmPreviewWindow {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 60%, #24344488, transparent 85%),
+    radial-gradient(#62758833 0.8px, transparent 0.95px) 50% 50% / 14px 14px,
+    #101622;
+  border: 1px solid #384457;
+  border-radius: 8px;
+  height: 252px;
+  padding: 0 22px 36px;
+}
+#dadStudio #dmSample {
+  display: block;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+  font-size: 46px;
+  font-weight: 600;
+  color: #fff0da;
+  line-height: 1.34;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+#dadStudio .dm-preview-controls {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  bottom: 8px;
+  left: 11px;
+  right: 14px;
+}
+#dadStudio #dmPreviewTime {
+  flex: 1;
+  width: 100%;
+  accent-color: #ffbf70;
+}
+#dadStudio #dmPreviewSeconds {
+  font:
+    13px Consolas,
+    monospace;
+  white-space: nowrap;
+  color: #d3d9e2;
+}
+#dadStudio .dm-preset-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  gap: 10px;
+}
+#dadStudio #dmPresetName {
+  font-size: 19px;
+}
+#dadStudio #dmPresetKey {
+  background: none;
+  font:
+    13px Consolas,
+    monospace;
+  color: var(--track);
+}
+#dadStudio #dmPresetAbout {
+  margin: 5px 0 16px;
+  color: #c3cbdb;
+  font-size: 14px;
+  line-height: 1.55;
+}
+#dadStudio .dm-preset-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+}
+#dadStudio .dm-preset-actions button {
+  padding: 8px 16px;
+}
+#dadStudio #dmUse {
+  background: var(--hot);
+  border-color: transparent;
+  color: #241d19;
+  font-weight: 600;
+}
+#dadStudio #dmUse:hover:not(:disabled) {
+  background: #ffce95;
+}
+@media (max-width: 620px) {
+  #dadStudio #dmGallery {
+    width: 94vw;
+  }
+  #dadStudio .dm-gallery-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #dadStudio #dmChoices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    padding: 12px 12px 0;
+    border: 0;
+  }
+  #dadStudio #dmChoices span {
+    display: none;
+  }
+  #dadStudio #dmChoices button {
+    justify-content: center;
+    font-size: 13px;
+    padding: 7px 0;
+    background: #2a3242;
+  }
+  #dadStudio #dmChoices [aria-pressed="true"] {
+    background: #305466;
+  }
+  #dadStudio #dmChoices [aria-pressed="true"]::after {
+    display: none;
+  }
+  #dadStudio .dm-preview {
+    padding: 12px;
+  }
+  #dadStudio #dmPreviewWindow {
+    height: 184px;
+  }
+  #dadStudio .dm-preset-title {
+    margin-top: 12px;
+  }
+}

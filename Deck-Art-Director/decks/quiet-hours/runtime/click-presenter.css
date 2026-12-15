@@ -1,0 +1,249 @@
+/* Deck Art Director · 电影级放映动效与交互样式（基于 GSAP 3.15 + Anchor Deck）
+ * 零侵入上游源码，进入编辑模式 (E) 或打印 PDF 时自动全部显影并让位 */
+
+/* ── 页内点击步进：初始隐藏态，具体高能出场由 GSAP 接管 ── */
+deck-stage:not([data-presenter-editing="true"]) [data-step]:not([data-step-shown="true"]) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ── 切页双层工业斜切光闸（由 GSAP 时间轴驱动） ── */
+.dad-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482900;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.dad-shutter-blade {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: -35%;
+  width: 170%;
+  transform: translateX(-115%) skewX(-16deg);
+  will-change: transform;
+}
+
+.dad-shutter-blade--main {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--dad-shutter-bg, var(--bg, rgba(10, 9, 9, 0.96))) 14%,
+    var(--dad-shutter-bg, var(--bg, rgba(15, 13, 12, 0.98))) 84%,
+    var(--dad-shutter-accent, var(--gold, var(--accent, rgba(210, 163, 92, 0.85)))) 95%,
+    transparent 100%
+  );
+}
+
+.dad-shutter-blade--edge {
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--dad-shutter-edge, var(--crimson, var(--accent, rgba(214, 58, 47, 0.72)))) 48%,
+    var(--dad-shutter-highlight, rgba(255, 198, 120, 0.9)) 62%,
+    transparent 100%
+  );
+  mix-blend-mode: var(--dad-shutter-blend, screen);
+}
+
+/* ── 冲击波闪光层（供大招/高潮步进调用） ── */
+.dad-flash-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482800;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--dad-flash-core, rgba(255, 224, 190, 0.45)),
+    var(--dad-flash-color, var(--crimson-glow, rgba(214, 58, 47, 0.35))) 45%,
+    transparent 78%
+  );
+  mix-blend-mode: var(--dad-shutter-blend, screen);
+}
+
+/* ── 打印 / 导出 / 编辑器开启时强制全显并隐藏放映 UI ── */
+@media print {
+  [data-step],
+  [data-fx] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .dad-hud,
+  .dad-overview,
+  .dad-shutter,
+  .dad-flash-layer {
+    display: none !important;
+  }
+}
+
+/* ── 右下角极简步进与快捷键提示（平时淡隐，绝不遮挡正文页脚） ── */
+.dad-hud {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 2147482500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.82);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  font: 500 11px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  user-select: none;
+}
+
+.dad-hud[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dad-hud button {
+  appearance: none;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.dad-hud button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.dad-hud .dad-step-pill {
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+}
+
+/* ── 幻灯片缩略图总览面板 (按 G 键开关) ── */
+.dad-overview {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483200;
+  background: rgba(8, 10, 14, 0.92);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  display: none;
+  flex-direction: column;
+  padding: 36px 48px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.dad-overview[data-open="true"] {
+  display: flex;
+}
+
+.dad-overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.dad-overview-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.dad-overview-close {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.dad-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+
+.dad-overview-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 16px 18px;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.dad-overview-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dad-overview-card[data-current="true"] {
+  border-color: #d94136;
+  background: rgba(217, 65, 54, 0.16);
+}
+
+.dad-overview-num {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.65;
+  letter-spacing: 0.1em;
+}
+
+.dad-overview-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dad-overview-meta {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* 编辑模式下隐藏全部放映 UI */
+body.editing .dad-hud,
+body.editor-on .dad-hud,
+body.editing .dad-overview,
+body.editor-on .dad-overview,
+body.editing .dad-shutter,
+body.editor-on .dad-shutter,
+body.editing .dad-flash-layer,
+body.editor-on .dad-flash-layer {
+  display: none !important;
+}
+
+/* Keep moving text layers composited across seeks, including a return from 100%. */
+deck-stage[data-dad-preview] > [data-deck-active] :is([data-morph], [data-fx]) {
+  will-change: transform, opacity;
+}

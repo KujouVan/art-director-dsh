@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+projects/
+library/
+*.log
+*.err
+.venv/
+.trash/
+.server.pid
+legacy-skill-backup/
+test-artifacts/
+/studio-projects/

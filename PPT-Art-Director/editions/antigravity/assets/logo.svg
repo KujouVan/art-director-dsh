@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgCard" x1="28" y1="36" x2="220" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E242B"/>
+      <stop offset="100%" stop-color="#101418"/>
+    </linearGradient>
+    <linearGradient id="accentBand" x1="48" y1="54" x2="224" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5A36"/>
+      <stop offset="100%" stop-color="#E63946"/>
+    </linearGradient>
+    <linearGradient id="paperSlip" x1="120" y1="74" x2="222" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#E4DDD0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Safe ~10% padding (26px inset on 256x256 transparent canvas) -->
+  <!-- Base editorial slide frame with chamfered corner -->
+  <polygon points="28,46 196,46 218,68 218,202 28,202" fill="url(#bgCard)"/>
+
+  <!-- Frame-breaking diagonal vermilion accent band -->
+  <polygon points="22,126 146,56 172,56 22,158" fill="url(#accentBand)"/>
+
+  <!-- Overlapping warm paper editorial card -->
+  <polygon points="116,78 228,78 228,214 134,214 116,196" fill="url(#paperSlip)"/>
+
+  <!-- Bold geometric typographic monogram "AD" abstraction -->
+  <rect x="136" y="102" width="70" height="14" rx="2" fill="#181D23"/>
+  <rect x="136" y="126" width="46" height="8" rx="1.5" fill="#E63946"/>
+  <rect x="136" y="144" width="66" height="6" rx="1.5" fill="#5D6670" opacity="0.65"/>
+  <rect x="136" y="158" width="54" height="6" rx="1.5" fill="#5D6670" opacity="0.45"/>
+
+  <!-- Overscaled frame-breaking arc / lens ring -->
+  <circle cx="96" cy="154" r="34" stroke="#F6F2E9" stroke-width="7"/>
+  <circle cx="96" cy="154" r="10" fill="#FF5A36"/>
+
+  <!-- Editorial registration crosshairs & graduated micro-dots -->
+  <g stroke="#F6F2E9" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+    <line x1="42" y1="62" x2="54" y2="62"/>
+    <line x1="48" y1="56" x2="48" y2="68"/>
+  </g>
+  <g fill="#181D23" opacity="0.75">
+    <circle cx="142" cy="186" r="3.2"/>
+    <circle cx="154" cy="186" r="2.6"/>
+    <circle cx="165" cy="186" r="2.0"/>
+    <circle cx="175" cy="186" r="1.5"/>
+  </g>
+  <path d="M198 182 L212 182 L212 196" stroke="#E63946" stroke-width="3" stroke-linecap="square"/>
+</svg>

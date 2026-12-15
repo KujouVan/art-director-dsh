@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "cli": "",
+  "workspace": "",
+  "url": "http://127.0.0.1:8188",
+  "workflow": "",
+  "workflow_sha256": "",
+  "decoder": "",
+  "timeout_seconds": 1800
+}

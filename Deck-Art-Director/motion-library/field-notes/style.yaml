@@ -1,0 +1,70 @@
+format: dad.motion-style/1
+id: field-notes
+title: 街区观察笔记
+tags:
+- 浅色
+- 极简
+- 数据叙事
+- 公共空间
+- 条带
+- 自然
+palette:
+- '#f6f5ec'
+- '#182d26'
+- '#0c7054'
+- '#eb693a'
+source: 树荫下的一公里
+usage: 本项目原创示例，复用配色、节奏和分段方式，替换图形与文案
+preview_segment: '1:0'
+pages:
+- transition: crossfade
+  effects:
+  - element: h1
+    data-fx: fade
+    data-fx-duration: '.48'
+  - element: div
+    data-fx: left
+    data-fx-ease: power2.out
+    data-fx-duration: '1.12'
+    data-fx-distance: '108'
+    data-fx-blur: '0'
+  - element: p
+    data-step: '1'
+    data-fx: fade
+    data-fx-duration: '.48'
+- transition: crossfade
+  effects:
+  - element: h2
+    data-fx: fade
+    data-fx-duration: '.48'
+  - element: div
+    data-fx: left
+    data-fx-ease: power2.out
+    data-fx-duration: '1.12'
+    data-fx-distance: '108'
+    data-fx-blur: '0'
+  - element: div
+    data-step: '1'
+    data-fx: left
+    data-fx-ease: power2.out
+    data-fx-duration: '1.12'
+    data-fx-distance: '108'
+    data-fx-blur: '0'
+- transition: none
+  effects:
+  - element: h2
+    data-fx: fade
+    data-fx-duration: '.48'
+  - element: div
+    data-fx: left
+    data-fx-ease: power2.out
+    data-fx-duration: '1.12'
+    data-fx-distance: '108'
+    data-fx-blur: '0'
+  - element: div
+    data-fx: fade
+    data-fx-duration: '.48'
+  - element: div
+    data-step: '1'
+    data-fx: fade
+    data-fx-duration: '.48'

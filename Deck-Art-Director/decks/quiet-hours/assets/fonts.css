@@ -1,0 +1,8 @@
+/* 自动从共享字体库打包的离线真实字体（零外网依赖） */
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('fonts/Noto-Sans-SC.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

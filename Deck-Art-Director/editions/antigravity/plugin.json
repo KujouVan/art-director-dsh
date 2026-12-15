@@ -1,0 +1,12 @@
+{
+  "name": "deck-art-director",
+  "displayName": "Deck Art Director",
+  "description": "Antigravity 专属 HTML 美术导演演示插件：结合内置 Nano Banana 生图与共享平面风格/字体库，从图片、视频、GIF 或本地 HTML 提炼版式与动效，制作可离线点击翻页、按 E 改字按 M 调动效、经无头 Edge 分段抽帧验收的演示稿。",
+  "version": "0.4.2",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "版式参考这张海报、节奏参考这段视频，用 Deck Art Director 做三页离线 HTML 演示并把开场与转场抽帧给我看",
+    "用 Deck Art Director 做一个带 GSAP 动效、点击步进和跨页 Morph 的离线 HTML 演示，支持按 E 改字和按 M 调动效",
+    "把这份旧 PPTX 用 Deck Art Director 重设计成离线 HTML 点击演示，或按 motion-notes.json 帧批注定点精调"
+  ]
+}
